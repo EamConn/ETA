@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETA Project</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0f61a9;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: #ffffff;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .main-section {
+      display: flex;
+      gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    .line-card {
+      flex: 1;
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .line-card > h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .line-icons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .line-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.18);
+      border: 3px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .card-456 { background-color: #00933c; }
+
+    .card-q {
+      background-color: #F6BC26;
+      color: #1a1a1a;
+    }
+
+    .card-q .line-icon {
+      color: #1a1a1a;
+      border-color: rgba(0, 0, 0, 0.3);
+    }
+
+    /* Subsections */
+    .subsection {
+      background-color: rgba(0, 0, 0, 0.15);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-q .subsection {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .subsection h3 {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    .card-q .subsection h3 {
+      color: #1a1a1a;
+    }
+
+    /* Arrival list */
+    .arrival-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .arrival-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card-q .arrival-item {
+      border-bottom-color: rgba(0, 0, 0, 0.1);
+    }
+
+    .arrival-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .arrival-item:first-child {
+      padding-top: 0;
+    }
+
+    /* Small line badge inside arrival rows */
+    .badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: rgba(0, 0, 0, 0.55);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .card-q .badge {
+      background-color: rgba(0, 0, 0, 0.2);
+      color: #1a1a1a;
+    }
+
+    .arrival-time {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .card-q .arrival-time {
+      color: #1a1a1a;
+    }
+
+    .arrival-time .mins {
+      font-size: 0.75rem;
+      font-weight: 400;
+      opacity: 0.65;
+      margin-left: 2px;
+    }
+
+    /* Show more */
+    .hidden-arrivals {
+      display: none;
+      flex-direction: column;
+    }
+
+    .hidden-arrivals.visible {
+      display: flex;
+    }
+
+    .show-more-btn {
+      background: none;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 6px;
+      color: #1a1a1a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 6px 14px;
+      cursor: pointer;
+      align-self: center;
+      margin-top: 2px;
+      transition: background 0.15s;
+    }
+
+    .show-more-btn:hover {
+      background-color: rgba(0, 0, 0, 0.08);
+    }
+
+    .card-456 .show-more-btn {
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+    }
+
+    .card-456 .show-more-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 600px) {
+      .main-section { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ETA Project</h1>
+  </header>
+
+  <main class="main-section">
+
+    <!-- 4/5/6 Lines -->
+    <div class="line-card card-456">
+      <h2>4 · 5 · 6 Lines</h2>
+      <div class="line-icons">
+        <div class="line-icon">4</div>
+        <div class="line-icon">5</div>
+        <div class="line-icon">6</div>
+      </div>
+
+      <!-- Express subsection: South4Mins + South5Mins merged & sorted -->
+      <div class="subsection">
+        <h3>Express</h3>
+        <div class="arrival-list" id="data-express">
+          <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">2<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">4<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">11<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">15<span class="mins"> min</span></span></div>
+          <div class="hidden-arrivals" id="express-extra">
+            <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">16<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">24<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">30<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">30<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">36<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">40<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">42<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">46<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">48<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">54<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">56<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">4</div><span class="arrival-time">60<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">5</div><span class="arrival-time">64<span class="mins"> min</span></span></div>
+          </div>
+        </div>
+        <button class="show-more-btn" id="express-toggle" onclick="toggle('express-extra', 'express-toggle')">Show More</button>
+      </div>
+
+      <!-- Local subsection: South6Mins -->
+      <div class="subsection">
+        <h3>Local</h3>
+        <div class="arrival-list" id="data-local">
+          <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">1<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">9<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">12<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">19<span class="mins"> min</span></span></div>
+          <div class="hidden-arrivals" id="local-extra">
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">21<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">25<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">30<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">35<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">39<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">44<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">48<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">53<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">57<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">67<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">6</div><span class="arrival-time">72<span class="mins"> min</span></span></div>
+          </div>
+        </div>
+        <button class="show-more-btn" id="local-toggle" onclick="toggle('local-extra', 'local-toggle')">Show More</button>
+      </div>
+    </div>
+
+    <!-- Q Line -->
+    <div class="line-card card-q">
+      <h2>Q Line</h2>
+      <div class="line-icons">
+        <div class="line-icon">Q</div>
+      </div>
+
+      <div class="subsection">
+        <h3>Upcoming Arrivals</h3>
+        <div class="arrival-list" id="data-q">
+          <!-- First 4 always visible: SouthQMins -->
+          <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">6<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">11<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">19<span class="mins"> min</span></span></div>
+          <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">26<span class="mins"> min</span></span></div>
+          <!-- Remaining hidden under show more -->
+          <div class="hidden-arrivals" id="q-extra">
+            <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">32<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">40<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">47<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">54<span class="mins"> min</span></span></div>
+            <div class="arrival-item"><div class="badge">Q</div><span class="arrival-time">60<span class="mins"> min</span></span></div>
+          </div>
+        </div>
+        <button class="show-more-btn" id="q-toggle" onclick="toggle('q-extra', 'q-toggle')">Show More</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    function toggle(extraId, btnId) {
+      const extra = document.getElementById(extraId);
+      const btn = document.getElementById(btnId);
+      const nowVisible = extra.classList.toggle('visible');
+      btn.textContent = nowVisible ? 'Show Less' : 'Show More';
+    }
+  </script>
+
+</body>
+</html>
